@@ -7,6 +7,9 @@ import contextlib
 import csv
 import functools
 import http.server
+import json
+import subprocess
+import sys
 import threading
 import urllib.parse
 from pathlib import Path
@@ -95,6 +98,11 @@ def received(page, button, stem):
         page.locator("#" + button).click()
     download = event.value
     assert download.suggested_filename == f"slatetide-{stem}.csv"
+    if button == "export-policy":
+        report = subprocess.check_output(
+            [sys.executable, "-m", "slatetide", "solve", str(download.path()), "--check"]
+        )
+        assert json.loads(report)["max_probability_error"] < 1e-9
     with download.path().open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 

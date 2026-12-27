@@ -12,6 +12,9 @@ license-files = ["LICENSE"]
 authors = [{name = "EeeEricxiao"}]
 dependencies = ["numpy>=1.26"]
 
+[project.scripts]
+slatetide = "slatetide.cli:main"
+
 [project.optional-dependencies]
 learn = ["torch>=2.6"]
 dev = ["build>=1.2", "pytest>=8", "ruff>=0.15", "playwright>=1.54"]
