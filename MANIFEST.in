@@ -6,3 +6,5 @@ recursive-include study *.md *.json *.csv *.svg
 recursive-include tools *.py *.mjs
 recursive-include web *.html *.mjs *.css
 global-exclude *.py[cod] *.pyd *.so *.o *.obj
+
+recursive-include study/weights *.npz
