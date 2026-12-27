@@ -60,10 +60,16 @@ jobs:
         if: runner.os != 'Linux'
         env:
           MACOSX_DEPLOYMENT_TARGET: "11.0"
-        run: python -m build --no-isolation --outdir wheelhouse
+        run: |
+          if [[ "$RUNNER_OS" == "macOS" ]]; then
+            arch="$(uname -m)"
+            export ARCHFLAGS="-arch $arch"
+            export _PYTHON_HOST_PLATFORM="macosx-11.0-$arch"
+          fi
+          python -m build --no-isolation --outdir wheelhouse
       - name: Audit wheel and unpack byte-checked sources
         run: |
-          python -S -m tools.check_source wheelhouse --copy-to build/verified
+          python -S -m tools.check_source wheelhouse --target "${{ matrix.id }}" --copy-to build/verified
           python -m twine check --strict wheelhouse/*
           python -m abi3audit --strict --summary wheelhouse/*.whl
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

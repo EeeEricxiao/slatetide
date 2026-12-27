@@ -142,7 +142,38 @@ def records(package, members):
             raise ValueError(f"inconsistent RECORD for {filename}")
 
 
-def wheel(path, expected):
+def verify_machine(name, data, target):
+    """Check both the file name and the binary built for each release runner."""
+    families = {
+        "linux-x64": r"manylinux[0-9_]+_x86_64",
+        "linux-arm64": r"manylinux[0-9_]+_aarch64",
+        "windows-x64": "win_amd64",
+        "macos-x64": r"macosx_\d+_\d+_x86_64",
+        "macos-arm64": r"macosx_\d+_\d+_arm64",
+    }
+    if target not in families or not all(
+        re.fullmatch(families[target], tag) for tag in name.split(".")
+    ):
+        raise ValueError(f"wrong wheel tag {name!r} for {target}")
+    arm = target.endswith("arm64")
+    if len(data) < 64:
+        raise ValueError("missing native header")
+    if target.startswith("windows"):
+        pos = int.from_bytes(data[60:64], "little")
+        valid = data[:2] == b"MZ" and data[pos : pos + 6] == b"PE\0\0d\x86"
+    elif target.startswith("linux"):
+        valid = data[:6] == b"\x7fELF\x02\x01" and int.from_bytes(data[18:20], "little") == (
+            183 if arm else 62
+        )
+    else:
+        valid = data[:4] == b"\xcf\xfa\xed\xfe" and int.from_bytes(data[4:8], "little") == (
+            0x100000C if arm else 0x1000007
+        )
+    if not valid:
+        raise ValueError(f"unexpected extension architecture for {target}")
+
+
+def wheel(path, expected, target=None):
     m = re.fullmatch(re.escape(BASE) + r"-cp311-abi3-([a-z0-9_.]+)\.whl", path.name)
     if not m:
         raise ValueError(f"not a CPython 3.11 stable ABI wheel: {path}")
@@ -161,6 +192,8 @@ def wheel(path, expected):
                 f"unexpected wheel contents: {set(members) ^ (set(files) | extras | {native})}"
             )
         records(package, members)
+        if target is not None:
+            verify_machine(m[1], package.read(native), target)
         metadata(package.read(INFO + "METADATA"))
         fields = BytesParser().parsebytes(package.read(INFO + "WHEEL"))
         if fields["Root-Is-Purelib"] != "false" or set(fields.get_all("Tag", [])) != {
@@ -184,6 +217,7 @@ def wheel(path, expected):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("directory", type=Path)
+    p.add_argument("--target", help="Expected native release target for every wheel")
     p.add_argument("--copy-to", type=Path, help="New folder for verified sources")
     p.add_argument(
         "--wheels-only",
@@ -204,7 +238,7 @@ def main():
             p.error("expected exactly one source archive")
         source(sdists[0], expected, args.copy_to)
     for path in sorted(wheels):
-        wheel(path, expected)
+        wheel(path, expected, args.target)
 
 
 if __name__ == "__main__":

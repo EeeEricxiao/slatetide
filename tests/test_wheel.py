@@ -8,7 +8,7 @@ import zipfile
 
 import pytest
 
-from tools.check_source import INFO, payload_files, records
+from tools.check_source import INFO, payload_files, records, verify_machine
 
 FILE = "slatetide/package.py"
 DATA = b"a=1\n"
@@ -55,3 +55,28 @@ def test_refuse_duplicates():
         z = packed([(INFO, b""), (INFO, b"")])
     with z, pytest.raises(ValueError, match="duplicate"):
         payload_files(z)
+
+
+@pytest.mark.parametrize(
+    "target,tag,prefix",
+    [
+        ("macos-arm64", "macosx_11_0_arm64", b"\xcf\xfa\xed\xfe\x0c\0\0\x01"),
+        ("macos-x64", "macosx_11_0_x86_64", b"\xcf\xfa\xed\xfe\x07\0\0\x01"),
+        (
+            "linux-x64",
+            "manylinux2014_x86_64.manylinux_2_17_x86_64",
+            b"\x7fELF\x02\x01" + b"\0" * 12 + b"\x3e\0",
+        ),
+        ("linux-arm64", "manylinux_2_17_aarch64", b"\x7fELF\x02\x01" + b"\0" * 12 + b"\xb7\0"),
+        ("windows-x64", "win_amd64", b"MZ" + b"\0" * 58 + b"\x40\0\0\0PE\0\0d\x86"),
+    ],
+)
+def test_release_targets(target, tag, prefix):
+    data = prefix.ljust(100, b"\0")
+    verify_machine(tag, data, target)
+    with pytest.raises(ValueError, match="architecture"):
+        verify_machine(tag, b"\0" * 100, target)
+    with pytest.raises(ValueError, match="tag"):
+        verify_machine("macosx_11_0_universal2", data, target)
+    with pytest.raises(ValueError, match="tag"):
+        verify_machine("manylinux_2_17_s390x." + tag, data, target)
