@@ -1,7 +1,7 @@
 include *.md
-recursive-include native *.c *.h *.md
+recursive-include native *.c *.h *.md *.cmake.in CMakeLists.txt
 recursive-include tests *.py
-recursive-include examples *.csv
+recursive-include examples *.csv *.cpp CMakeLists.txt
 recursive-include experiments *.py
 recursive-include study *.md *.json *.csv *.svg
 recursive-include tools *.py *.mjs
