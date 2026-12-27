@@ -1,0 +1,17 @@
+{
+  "bytes": 18610,
+  "draws": 11200,
+  "max_abs": {
+    "chi2": 3.1086244689504383e-15,
+    "distance2": 0,
+    "gradient": 5.115907697472721e-13,
+    "marginal": 6.938893903907228e-16,
+    "neural_or_baseline": 1.734723475976807e-17,
+    "objective": 1.0658141036401503e-14,
+    "peak": 5.1514348342607263e-14,
+    "ratio": 4.263256414560601e-14
+  },
+  "network_cases": 240,
+  "pairs": 55,
+  "wasm_sha256": "d974bac3d5324777dad22eeb3d2decad35e8a10b249497a03c975b4c4b8d5474"
+}
