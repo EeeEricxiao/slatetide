@@ -69,7 +69,9 @@ For $M=n(n-1)(n-2)$ legal pages, the policy maximizes expected additive score su
 | Sample | Conditional inverse CDF over distinct items. A prepared C plan needs $O(n)$ per draw and constant time per ratio query. |
 | Compare | Two rank sweeps and a segment tree integrate a squared joint ratio difference in $O(n^2\log n)$ time. This quantifies sensitivity to neighbor effects. |
 
-At **2,048 items**, the policy spans **8,577,355,776** distinct pages. The measured C workspace for a single plan is **400 KiB**, excluding inputs and outputs. The [benchmark](study/benchmark) includes an independent dense C reference, paired timings and cases where dense wins. [Derivation](study/method.md) · [Numerical edge cases](study/numerics.md) · [C API](native/README.md)
+At **2,048 items**, the policy spans **8,577,355,776** distinct pages. The C workspace for a single plan is **400 KiB**, excluding inputs and outputs. On one Core Ultra 9 275HX at budget 3, the solver took a median **9.606 ms** at 256 items. The median paired speedup over dense C enumeration was **9.77×** with no training job and **10.20×** with concurrent GPU training. At 16 items, enumeration was faster in both runs.
+
+[Timings and methodology](study/benchmark) · [Derivation](study/method.md) · [Numerical edge cases](study/numerics.md) · [C API](native/README.md)
 
 ## Did personalization help?
 

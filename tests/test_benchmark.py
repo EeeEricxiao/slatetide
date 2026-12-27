@@ -1,11 +1,11 @@
 import pytest
 
-from tools.benchmark import ROOT, summarize, verify
+from tools.benchmark import ROOT, summarize, verify_study
 
 
 def test_benchmark_evidence_and_guards():
     shared = ROOT / "shared"
-    verify(shared)
+    verify_study()
     lines = (shared / "trials.csv").read_text().splitlines()
     for invalid in (lines[:-1], lines + [lines[1]], lines[:1] + lines[2:]):
         with pytest.raises(ValueError, match="sample|cells"):

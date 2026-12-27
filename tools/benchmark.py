@@ -8,6 +8,7 @@ import io
 import math
 import statistics
 import subprocess
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "study/benchmark"
@@ -149,6 +150,47 @@ def verify(path: Path):
     )
 
 
+def policy_table(summary: str):
+    """Render the budget-3 columns in the benchmark note directly from the CSV."""
+    cells = {
+        (int(row["items"]), row["task"]): row
+        for row in csv.DictReader(io.StringIO(summary))
+        if float(row["budget"]) == 3
+    }
+    rows = [
+        "| Items | Legal slates | Policy, ms | Dense, ms | Median paired dense / policy | Draw, µs | Policy workspace |",
+        "| ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for n in SIZES:
+        plan = cells[n, "policy"]
+        dense = paired = "—"
+        if (n, "dense") in cells:
+            dense = f"{Decimal(cells[n, 'dense']['median_us']) / 1000:.3f}"
+            paired = f"{Decimal(plan['paired_dense_over_policy']):.2f}×"
+        rows.append(
+            f"| {n:,} | {int(plan['slates']):,} | {Decimal(plan['median_us']) / 1000:.3f} "
+            f"| {dense} | {paired} | {Decimal(cells[n, 'draw']['median_us']):.2f} "
+            f"| {int(plan['workspace']) / 1024:g} KiB |"
+        )
+    return "\n".join(rows)
+
+
+def verify_study():
+    note = (ROOT / "README.md").read_text("utf-8")
+    seen = None
+    for name in ("shared", "idle"):
+        path = ROOT / name
+        verify(path)
+        table = policy_table((path / "summary.csv").read_text("utf-8"))
+        if note.count(table) != 1:
+            raise ValueError(f"benchmark table differs for {name}")
+        trials = parse((path / "trials.csv").read_text("utf-8"))
+        fixed = {k: (e["active"], e["passes"], e["cell_error"]) for k, e in trials.items()}
+        if seen is not None and seen != fixed:
+            raise ValueError("numerical results changed between benchmark runs")
+        seen = fixed
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     source = p.add_mutually_exclusive_group()
@@ -169,5 +211,4 @@ if __name__ == "__main__":
     elif args.output:
         verify(args.output)
     else:
-        for name in ("shared",):
-            verify(ROOT / name)
+        verify_study()
