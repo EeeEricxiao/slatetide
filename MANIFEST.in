@@ -1,4 +1,5 @@
 include *.md
+recursive-include src/slatetide *.pyi py.typed
 recursive-include native *.c *.h *.md *.cmake.in CMakeLists.txt
 recursive-include tests *.py
 recursive-include examples *.csv *.cpp *.py *.md CMakeLists.txt

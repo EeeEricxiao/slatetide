@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "slatetide"
 version = "0.1.0"
 description = "Differentiable, second-moment constrained policies for three-item recommendation"
+readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -26,6 +27,9 @@ Study = "https://github.com/EeeEricxiao/slatetide/tree/main/study"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+slatetide = ["py.typed", "*.pyi"]
 
 [tool.ruff]
 target-version = "py311"
