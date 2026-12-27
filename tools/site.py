@@ -85,7 +85,14 @@ def page(wasm: Path) -> bytes:
     if body.count("//BUNDLE") != 1 or body.count("/*CSS*/") != 1:
         raise ValueError("missing template slots")
     code = bundle() + "\nconst payload=" + data + ";\nawait mod_app.mount(payload);"
-    return body.replace("/*CSS*/", css).replace("//BUNDLE", code).encode("utf-8")
+    notices = "\n".join(
+        (ROOT / filename).read_text("utf-8") for filename in ("LICENSE", "NOTICE.md")
+    )
+    if "--" in notices:
+        raise ValueError("licenses must be safe inside an HTML comment")
+    return (
+        body.replace("/*CSS*/", css).replace("//BUNDLE", code) + "\n<!--\n" + notices + "-->\n"
+    ).encode("utf-8")
 
 
 def verify(path: Path):

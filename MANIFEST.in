@@ -7,4 +7,3 @@ recursive-include experiments *.py
 recursive-include study *.md *.json *.csv *.svg *.png *.npz
 recursive-include tools *.py *.mjs
 recursive-include web *.html *.mjs *.css
-global-exclude *.py[cod] *.pyd *.so *.o *.obj
