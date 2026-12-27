@@ -173,6 +173,46 @@ class Policy:
             ratio = restored
         return ratio.reshape(a.shape[:-1])
 
+    def squared_distance(self, other: Policy) -> Float:
+        """E_uniform[(ratio_self - ratio_other)**2] on ordered triples.
+
+        The two policies must have the same batch shape and item order.
+        A pair of rank sweeps integrates the squared difference directly.
+        Counting policy construction separately, integration needs
+        O(n**2 log n) time and O(n) scratch space per pair.
+        """
+        if self.scores.shape != other.scores.shape:
+            raise ValueError("policy shapes must agree")
+        data = _core.dist2(
+            self.items,
+            self.budget,
+            self.floor,
+            self.scores.tobytes(),
+            other.budget,
+            other.floor,
+            other.scores.tobytes(),
+        )
+        return np.frombuffer(data, dtype=np.float64).reshape(self.shape)
+
+    def interference(self, other: Policy | None = None) -> Float:
+        """Per-position RMS residual ratio after conditioning on the focal item.
+
+        The default comparator is uniform. Under uniform distinct logging,
+        multiply by the within-item RMS change in conditional mean click
+        probability to bound the slot-versus-joint contrast gap. For a
+        population bound, pool **squared** norms before the square root.
+        """
+        if other is None:
+            joint = self.divergence
+            diff = self.marginals - 1.0 / self.items
+        else:
+            joint = self.squared_distance(other)
+            diff = self.marginals - other.marginals
+        residual = joint[..., None] - self.items * np.sum(diff**2, axis=-1)
+        if np.any(residual < -1e-10 * np.maximum(1.0, joint[..., None])):
+            raise ArithmeticError("marginal contrast exceeds joint contrast")
+        return np.sqrt(np.maximum(residual, 0.0))
+
     def pullback(self, cotangent: ArrayLike) -> Float:
         """Differentiate an inner product with the item marginals.
 

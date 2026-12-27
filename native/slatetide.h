@@ -72,6 +72,16 @@ double st_ratio(const st_plan *plan, const st_policy *policy, int i, int j, int 
 int st_sample(const st_plan *plan, const st_policy *policy, const double *exposure,
               const double *uniforms, int *out);
 
+/* Scratch for pairwise integration. Allocate 2*n nodes for two plans of the
+ * same shape. The result is E_uniform[(ratio_a - ratio_b)^2]. */
+typedef struct {
+    int anchor, count;
+    double mean[2], m2[2];
+} st_node;
+
+int st_dist2(const st_plan *a, const st_policy *pa, const st_plan *b, const st_policy *pb,
+             st_node *tree, double *out);
+
 double st_peak(const st_plan *plan, const st_policy *policy);
 double st_divergence(const st_plan *plan, const st_policy *policy);
 const char *st_error(int code);

@@ -158,7 +158,76 @@ static PyObject *run(PyObject *self, PyObject *args) {
     return result;
 }
 
+static PyObject *dist2(PyObject *self, PyObject *args) {
+    (void)self;
+    int n;
+    double budgets[2], bases[2];
+    PyObject *sx[2];
+    if (!PyArg_ParseTuple(args, "iddSddS:dist2", &n, &budgets[0], &bases[0], &sx[0],
+                          &budgets[1], &bases[1], &sx[1])) return NULL;
+    if (n < 3 || n > ST_MAX_ITEMS) {
+        PyErr_SetString(PyExc_ValueError, st_error(ST_SHAPE));
+        return NULL;
+    }
+    Py_ssize_t stride = 3 * n * sizeof(double);
+    Py_ssize_t size[2];
+    char *input[2];
+    for (int side = 0; side < 2; ++side) {
+        if (PyBytes_AsStringAndSize(sx[side], &input[side], &size[side]) < 0) return NULL;
+    }
+    if (size[0] == 0 || size[0] != size[1] || size[0] % stride != 0) {
+        PyErr_SetString(PyExc_ValueError, "inconsistent native score buffers");
+        return NULL;
+    }
+    Py_ssize_t batch = size[0] / stride;
+    PyObject *result = PyBytes_FromStringAndSize(NULL, batch * sizeof(double));
+    if (!result) return NULL;
+    char *output = PyBytes_AsString(result);
+    st_column *w = PyMem_Malloc(2 * (size_t)n * sizeof(*w));
+    st_node *tree = PyMem_Malloc(2 * (size_t)n * sizeof(*tree));
+    double *x = PyMem_Malloc((size_t)stride);
+    if (!w || !tree || !x) {
+        PyMem_Free(w);
+        PyMem_Free(tree);
+        PyMem_Free(x);
+        Py_DECREF(result);
+        return PyErr_NoMemory();
+    }
+    int rc = ST_OK;
+    Py_BEGIN_ALLOW_THREADS
+    for (Py_ssize_t i = 0; i < batch; ++i) {
+        st_plan plan[2];
+        st_policy p[2];
+        for (int side = 0; side < 2; ++side) {
+            memcpy(x, input[side], (size_t)stride);
+            input[side] += stride;
+            rc = st_prepare(&plan[side], n, x, w + side * n);
+            if (rc != ST_OK) break;
+            rc = st_solve(&plan[side], budgets[side], bases[side], &p[side]);
+            if (rc != ST_OK) break;
+        }
+        if (rc != ST_OK) break;
+        double d;
+        rc = st_dist2(&plan[0], &p[0], &plan[1], &p[1], tree, &d);
+        if (rc != ST_OK) break;
+        memcpy(output, &d, sizeof(d));
+        output += sizeof(d);
+    }
+    Py_END_ALLOW_THREADS
+    PyMem_Free(w);
+    PyMem_Free(tree);
+    PyMem_Free(x);
+    if (rc != ST_OK) {
+        Py_DECREF(result);
+        PyErr_SetString(rc == ST_NUMERICS ? PyExc_ArithmeticError : PyExc_ValueError,
+                        st_error(rc));
+        return NULL;
+    }
+    return result;
+}
+
 static PyMethodDef methods[] = {
+    {"dist2", dist2, METH_VARARGS, "Integrate a squared joint policy contrast."},
     {"run", run, METH_VARARGS, "Apply the policy kernel to a batch of score matrices."},
     {NULL, NULL, 0, NULL}
 };

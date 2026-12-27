@@ -475,3 +475,143 @@ int st_sample(const st_plan *plan, const st_policy *p, const double *marginal,
     out[2] = k;
     return ST_OK;
 }
+
+/* Pairwise policy geometry.
+ *
+ * Fix the first item i. Visit second items j from worst to best under A,
+ * activating third items k as their A hinge becomes positive. A segment
+ * tree orders the activated k by B's third-slot cost. For each (i,j), the
+ * B-active k form a prefix in this order. Querying two disjoint ranges
+ * integrates the intersection and A-only region. The reverse sweep supplies
+ * B-only. The floor-only remainder requires just its cardinality.
+ *
+ * On each region the ratio difference is affine in the two costs of k.
+ * Store centered moments of that difference relative to a node anchor.
+ * Computing the squared contrast directly avoids subtracting nearly equal
+ * second moments for policies that almost coincide.
+ */
+typedef struct {
+    const st_plan *a, *b;
+    const st_policy *pa, *pb;
+    st_node *tree;
+} pair_view;
+
+typedef struct {
+    double count, sum, residual;
+} integral;
+
+static inline double variation(const st_plan *plan, const st_policy *p, int k, int ref) {
+    if (p->mode == ST_MAXIMA) return 0.0;
+    double d = distance(plan->work, 2, ref, k);
+    return (1.0 - p->base) * (d / p->mass) * plan->cardinality;
+}
+
+static inline void update_node(st_node *node, int kind, double d) {
+    double delta = d - node->mean[kind];
+    node->mean[kind] += delta / node->count;
+    node->m2[kind] += delta * (d - node->mean[kind]);
+}
+
+static void insert(const pair_view *v, int k, int both) {
+    int leaf = v->b->n + v->b->work[k].rank[2];
+    for (int t = leaf; t; t /= 2) {
+        st_node *node = v->tree + t;
+        if (!node->count) {
+            node->anchor = k;
+            node->count = 1;
+            node->mean[0] = node->mean[1] = node->m2[0] = node->m2[1] = 0.0;
+        } else {
+            ++node->count;
+            double diff = variation(v->a, v->pa, k, node->anchor);
+            update_node(node, 0, diff);
+            if (both) {
+                diff -= variation(v->b, v->pb, k, node->anchor);
+                update_node(node, 1, diff);
+            }
+        }
+    }
+}
+
+static inline void integrate_node(const pair_view *v, int i, int j, int kind, int id,
+                                  integral *value) {
+    const st_node *node = v->tree + id;
+    if (!node->count) return;
+    double a = st_ratio(v->a, v->pa, i, j, node->anchor);
+    double b = kind ? st_ratio(v->b, v->pb, i, j, node->anchor) : v->pb->base;
+    double mean = (a - b) + node->mean[kind];
+    double x = node->m2[kind] + node->count * mean * mean;
+    double term = x - value->residual;
+    double next = value->sum + term;
+    value->residual = (next - value->sum) - term;
+    value->sum = next;
+    value->count += node->count;
+}
+
+static void interval(const pair_view *v, int i, int j, int kind, int left, int right,
+                     integral *value) {
+    int n = v->a->n;
+    for (left += n, right += n; left < right; left /= 2, right /= 2) {
+        if (left & 1) integrate_node(v, i, j, kind, left++, value);
+        if (right & 1) integrate_node(v, i, j, kind, --right, value);
+    }
+}
+
+static void exclude_second(const pair_view *v, int i, int j, int kind, int lo, int hi,
+                           integral *value) {
+    int skip = v->b->work[j].rank[2];
+    if (lo <= skip && skip < hi) {
+        interval(v, i, j, kind, lo, skip, value);
+        interval(v, i, j, kind, skip + 1, hi, value);
+    } else {
+        interval(v, i, j, kind, lo, hi, value);
+    }
+}
+
+static void sweep(const pair_view *v, int both, integral *value) {
+    int n = v->a->n;
+    const st_column *a = v->a->work, *b = v->b->work;
+    for (int i = 0; i < n; ++i) {
+        if (a[i].cost[0] - v->a->minimum > v->pa->height + 8.0 * DBL_EPSILON) continue;
+        for (int t = 1; t < 2 * n; ++t) v->tree[t].count = 0;
+        int end = 0;
+        for (int r = n - 1; r >= 0; --r) {
+            int j = a[r].sorted[1];
+            if (j == i) continue;
+            while (end < n) {
+                int k = a[end].sorted[2];
+                if (gap(v->a, 0, i, j, k) >= v->pa->height) break;
+                if (k != i) insert(v, k, both);
+                ++end;
+            }
+            if (!end) continue;
+            int lo = 0, hi = n;
+            while (lo < hi) {
+                int mid = (lo + hi) / 2;
+                if (gap(v->b, 0, i, j, b[mid].sorted[2]) < v->pb->height)
+                    lo = mid + 1;
+                else
+                    hi = mid;
+            }
+            if (both) exclude_second(v, i, j, 1, 0, lo, value);
+            exclude_second(v, i, j, 0, lo, n, value);
+        }
+    }
+}
+
+int st_dist2(const st_plan *a, const st_policy *pa, const st_plan *b, const st_policy *pb,
+             st_node *tree, double *out) {
+    if (a->n != b->n) return ST_SHAPE;
+    if (pa->mode == ST_UNIFORM || pb->mode == ST_UNIFORM) {
+        *out = st_divergence(a, pa) + st_divergence(b, pb);
+        return ST_OK;
+    }
+    pair_view ab = {a, b, pa, pb, tree}, ba = {b, a, pb, pa, tree};
+    integral total = {0};
+    sweep(&ab, 1, &total);
+    sweep(&ba, 0, &total);
+    double rest = a->cardinality - total.count;
+    double gap_base = pa->base - pb->base;
+    *out = (total.sum + gap_base * gap_base * rest) / a->cardinality;
+    if (rest < 0.0 || !isfinite(*out) || *out < 0.0) return ST_NUMERICS;
+    return ST_OK;
+}
