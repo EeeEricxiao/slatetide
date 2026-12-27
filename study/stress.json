@@ -1,0 +1,33 @@
+{
+  "cases": 180000,
+  "cases_per_size": 30000,
+  "corner_samples": 1440000,
+  "limits": {
+    "distance_relative": 1e-08,
+    "excess_budget_relative": 1e-09,
+    "marginal": 1e-10,
+    "normalization": 1e-10,
+    "second_moment_relative": 1e-09
+  },
+  "max_errors": {
+    "distance_relative": 1.4475552015585624e-15,
+    "excess_budget_relative": 3.4046839421838135e-15,
+    "marginal": 2.7755575615628914e-15,
+    "normalization": 3.774758283725532e-15,
+    "second_moment_relative": 2.275844905502687e-15
+  },
+  "modes": {
+    "interior": 163206,
+    "maxima": 13358,
+    "uniform": 3436
+  },
+  "seed": 32889,
+  "sizes": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    11
+  ]
+}

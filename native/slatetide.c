@@ -40,10 +40,12 @@ static void order(st_column *w, int n, int row) {
 
 /* A power-of-two scale preserves exact ties for integer feature scores.
  * IEEE binary64 is also the representation used by the Python and Wasm APIs. */
+typedef union { double number; uint64_t bits; } binary64;
+
 static double power_scale(double range) {
     if (range == 0.0) return 1.0;
     if (range < DBL_MIN) return DBL_MIN;
-    union { double number; uint64_t bits; } value;
+    binary64 value;
     value.number = range;
     value.bits &= UINT64_C(0x7ff0000000000000);
     return value.number;
@@ -126,9 +128,10 @@ static inline double gap(const st_plan *plan, int row, int i, int j, int k) {
     double a = w[u].cost[0], b = w[v].cost[1], c = w[t].cost[2];
     double sum = a + b + c;
     double d = sum - plan->minimum;
-    /* Near a collision, subtract low bits of both the centering operation
-     * and the three-term addition. Match the order used in st_prepare. */
-    if (plan->minimum > 0.0 && d < 1e-4) {
+    /* When sum and minimum are within a factor of two, their binary64
+     * subtraction is exact but may expose low bits lost in the operands.
+     * Recover both rounding errors, in the same order as st_prepare. */
+    if (plan->minimum > 0.0 && d < plan->minimum) {
         double extra = correction(a, b, c, sum) +
                        (w[u].residual[0] + w[v].residual[1] + w[t].residual[2]);
         d += extra - plan->correction;
@@ -170,6 +173,10 @@ static inline group collect(const st_plan *plan, int row, int i, int j, int end,
     const st_column *w = plan->work;
     int n = plan->n, y = (row + 1) % 3, z = (row + 2) % 3;
     int a = w[i].rank[z], b = w[j].rank[z];
+    /* Do not include a forbidden tail and then subtract it. Its squared
+     * gap can dwarf the entire variance of a nearly tied legal prefix.
+     * After at most two decrements the largest term is a retained one. */
+    while (end && (a == end - 1 || b == end - 1)) --end;
     int count = end - (a < end) - (b < end);
     if (count == 0) return result;
 
@@ -265,6 +272,35 @@ static moments scan(st_plan *plan, int row, double height, const double *h, int 
     return m;
 }
 
+/* A face with k unequal scores needs a strictly larger free-part second
+ * moment than M/k. If a rounded cut leaves only k at that exact budget,
+ * restore the first excluded score level for the tangent calculation. Use
+ * the least binary64 threshold containing that level. This exceptional
+ * search is quadratic, with the same monotone endpoints as scan. */
+static double include_next(const st_plan *plan, double cut) {
+    int n = plan->n;
+    const st_column *w = plan->work;
+    binary64 next;
+    next.number = 7.0;
+    for (int i = 0; i < n; ++i) {
+        int end = n;
+        for (int r = 0; r < n; ++r) {
+            int j = w[r].sorted[1];
+            if (i == j) continue;
+            end = shrink(plan, 0, i, j, end, cut);
+            for (int t = end; t < n; ++t) {
+                int k = w[t].sorted[2];
+                if (k == i || k == j) continue;
+                double d = gap(plan, 0, i, j, k);
+                if (d < next.number) next.number = d;
+                break;
+            }
+        }
+    }
+    next.bits += 1;
+    return next.number;
+}
+
 int st_solve(st_plan *plan, double radius, double base, st_policy *p) {
     if (!isfinite(radius) || radius < 0.0 || !isfinite(base) || base < 0.0 || base > 1.0)
         return ST_RANGE;
@@ -295,8 +331,40 @@ int st_solve(st_plan *plan, double radius, double base, st_policy *p) {
         moments m = scan(plan, 0, cut, NULL, 1);
         if (m.count == 0 || m.count > size) return ST_NUMERICS;
         double variance = m.m2 / m.count;
+        double slack = (beta * m.count - (size - m.count)) / size;
 
-        if (m.count == previous) {
+        if (previous && m.count > previous) return ST_NUMERICS;
+        int resolved = m.count == previous;
+        double next = cut;
+        if (!resolved && slack > 0.0) next = m.mean + sqrt(variance) / sqrt(slack);
+        if (previous > m.count && next > cut && next < include_next(plan, cut)) {
+            /* A few ulps of movement can be harmless when merging thousands
+             * of prefix groups. The analytic update selects the same face. */
+            cut = next;
+            resolved = 1;
+        }
+        if (previous > m.count && !resolved && next >= cut) {
+            /* A shrinking face cannot increase the cut in exact arithmetic.
+             * Near a tie, a positive tail may be smaller than an ulp of
+             * the cut. Conversely one ulp may re-activate a zero-mass tail. */
+            if (slack <= 0.0) {
+                cut = include_next(plan, cut);
+                m = scan(plan, 0, cut, NULL, 1);
+                ++p->passes;
+                if (!(m.count > 0.0 && m.count <= size)) return ST_NUMERICS;
+                variance = m.m2 / m.count;
+                slack = (beta * m.count - (size - m.count)) / size;
+            }
+            /* Require the relative error in the achieved 1+beta,
+             * (variance/v^2-slack)/(1+slack), to be at roundoff. */
+            double v = cut - m.mean;
+            if (!(v > 0.0)) return ST_NUMERICS;
+            double error = (variance / v) / v - slack;
+            double limit = 32.0 * DBL_EPSILON * (1.0 + slack);
+            if (!(error >= -limit && error <= limit)) return ST_NUMERICS;
+            resolved = 1;
+        }
+        if (resolved) {
             p->mode = ST_INTERIOR;
             p->active = m.count;
             p->height = cut;
@@ -310,10 +378,9 @@ int st_solve(st_plan *plan, double radius, double base, st_policy *p) {
         /* Solve the second moment on the remaining face. Removing negative
          * weights can only decrease that moment after renormalization.
          * The next threshold therefore prunes a subset of the current face. */
-        double slack = (beta * m.count - (size - m.count)) / size;
-        if (slack <= 0.0 || (previous && m.count > previous)) return ST_NUMERICS;
+        if (slack <= 0.0) return ST_NUMERICS;
         previous = m.count;
-        cut = m.mean + sqrt(variance) / sqrt(slack);
+        cut = next;
         if (!isfinite(cut) || cut <= 0.0) return ST_NUMERICS;
     }
     return ST_NUMERICS;
@@ -393,7 +460,9 @@ int st_pullback(st_plan *plan, const st_policy *p, const double *h, double *out)
     int n = plan->n;
     for (int i = 0; i < 3 * n; ++i)
         if (!isfinite(h[i])) return ST_NUMBER;
-    if (p->mode != ST_INTERIOR) {
+    /* With two positive excess masses their sum and squared norm already
+     * fix both values. Avoid amplifying projection roundoff at tiny gaps. */
+    if (p->mode != ST_INTERIOR || p->active == 2.0) {
         for (int i = 0; i < 3 * n; ++i) out[i] = 0.0;
         return ST_OK;
     }

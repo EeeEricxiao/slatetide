@@ -51,6 +51,15 @@ def cases():
             a, va = vector(rng, rng.normal(size=(3, n)), b, f)
             c, vc = vector(rng, rng.integers(-3, 4, size=(3, n)), b * 0.7, 0.0)
             pairs.append([va, vc, float(a.squared_distance(c))])
+    e = 2.0**-36
+    for x, b, f in (
+        ([[5, -1, -1, -1], [5, -1, 1, -1], [5, 1 - e, 0, 1]], 19.25, 0.0),
+        ([[5, e, -1], [5, 0, 1], [5, -1, 1]], 1.0, 0.0),
+        ([[9, 9, 0, 0], [7, 7, 0, 1], [9, 8, 1, -1]], 3.4294999999999995, 0.05),
+    ):
+        a, va = vector(rng, x, b, f)
+        c, vc = vector(rng, -np.asarray(x), 3.0, 0.05)
+        pairs.append([va, vc, float(a.squared_distance(c))])
     predictions = []
     for name in CAMPAIGNS:
         model = Catalog.load(ROOT / f"study/weights/{name}.npz")

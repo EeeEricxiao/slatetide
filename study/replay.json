@@ -1,0 +1,156 @@
+{
+  "frozen_replay": {
+    "campaigns": {
+      "all": {
+        "diagnostics_max_abs": 7.105427357601002e-15,
+        "panel_max_abs": {
+          "links-10": {
+            "gram": 0.0,
+            "rewards": 0.0,
+            "stats": 6.821210263296962e-13
+          },
+          "links-100": {
+            "gram": 1.1368683772161603e-13,
+            "rewards": 0.0,
+            "stats": 4.547473508864641e-13
+          },
+          "links-50": {
+            "gram": 5.684341886080802e-14,
+            "rewards": 0.0,
+            "stats": 4.547473508864641e-13
+          },
+          "links-500": {
+            "gram": 5.684341886080802e-14,
+            "rewards": 0.0,
+            "stats": 4.547473508864641e-13
+          },
+          "rows": {
+            "gram": 1.8189894035458565e-12,
+            "rewards": 0.0,
+            "stats": 3.637978807091713e-12
+          }
+        }
+      },
+      "men": {
+        "diagnostics_max_abs": 3.552713678800501e-15,
+        "panel_max_abs": {
+          "links-10": {
+            "gram": 1.4210854715202004e-14,
+            "rewards": 0.0,
+            "stats": 2.2737367544323206e-13
+          },
+          "links-100": {
+            "gram": 2.842170943040401e-14,
+            "rewards": 0.0,
+            "stats": 2.2737367544323206e-13
+          },
+          "links-50": {
+            "gram": 2.842170943040401e-14,
+            "rewards": 0.0,
+            "stats": 2.2737367544323206e-13
+          },
+          "links-500": {
+            "gram": 2.842170943040401e-14,
+            "rewards": 0.0,
+            "stats": 1.1368683772161603e-13
+          },
+          "rows": {
+            "gram": 4.547473508864641e-13,
+            "rewards": 0.0,
+            "stats": 1.8189894035458565e-12
+          }
+        }
+      },
+      "women": {
+        "diagnostics_max_abs": 2.842170943040401e-14,
+        "panel_max_abs": {
+          "links-10": {
+            "gram": 0.0,
+            "rewards": 0.0,
+            "stats": 4.547473508864641e-13
+          },
+          "links-100": {
+            "gram": 5.684341886080802e-14,
+            "rewards": 0.0,
+            "stats": 2.2737367544323206e-13
+          },
+          "links-50": {
+            "gram": 0.0,
+            "rewards": 0.0,
+            "stats": 4.547473508864641e-13
+          },
+          "links-500": {
+            "gram": 0.0,
+            "rewards": 0.0,
+            "stats": 4.547473508864641e-13
+          },
+          "rows": {
+            "gram": 9.094947017729282e-13,
+            "rewards": 0.0,
+            "stats": 3.637978807091713e-12
+          }
+        }
+      }
+    },
+    "report_max_abs_rounded_to_9_places": 0.0
+  },
+  "refit": {
+    "max_abs_grid_and_validation": 3.9968028886505635e-14,
+    "weights": {
+      "all": {
+        "byte_identical": false,
+        "max_abs_by_tensor": {
+          "additive_bias": 0.0,
+          "additive_items": 0.0,
+          "aware_bias": 5.9119376061289586e-15,
+          "aware_encoder": 3.587408148320037e-15,
+          "aware_gate": 8.409939411535561e-15,
+          "aware_items": 7.438494264988549e-15,
+          "collapsed": 0.0,
+          "frequency": 0.0,
+          "neural_bias": 0.0,
+          "neural_encoder": 0.0,
+          "neural_gate": 0.0,
+          "neural_items": 0.0,
+          "pooled": 0.0
+        }
+      },
+      "men": {
+        "byte_identical": false,
+        "max_abs_by_tensor": {
+          "additive_bias": 0.0,
+          "additive_items": 0.0,
+          "aware_bias": 2.4702462297909733e-15,
+          "aware_encoder": 3.316791286067655e-15,
+          "aware_gate": 4.010680676458378e-15,
+          "aware_items": 2.3869795029440866e-15,
+          "collapsed": 0.0,
+          "frequency": 0.0,
+          "neural_bias": 0.0,
+          "neural_encoder": 0.0,
+          "neural_gate": 0.0,
+          "neural_items": 0.0,
+          "pooled": 0.0
+        }
+      },
+      "women": {
+        "byte_identical": false,
+        "max_abs_by_tensor": {
+          "additive_bias": 0.0,
+          "additive_items": 0.0,
+          "aware_bias": 3.086420008457935e-14,
+          "aware_encoder": 3.452793606584237e-14,
+          "aware_gate": 2.886579864025407e-14,
+          "aware_items": 1.9182572197351533e-14,
+          "collapsed": 0.0,
+          "frequency": 0.0,
+          "neural_bias": 0.0,
+          "neural_encoder": 0.0,
+          "neural_gate": 0.0,
+          "neural_items": 0.0,
+          "pooled": 0.0
+        }
+      }
+    }
+  }
+}
