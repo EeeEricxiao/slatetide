@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slatetide"
+version = "0.1.0"
+description = "Differentiable, second-moment constrained policies for three-item recommendation"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "EeeEricxiao"}]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+learn = ["torch>=2.6"]
+dev = ["build>=1.2", "pytest>=8", "ruff>=0.15", "playwright>=1.54"]
+
+[project.urls]
+Repository = "https://github.com/EeeEricxiao/slatetide"
+Demo = "https://eeeericxiao.github.io/slatetide/"
+Study = "https://github.com/EeeEricxiao/slatetide/tree/main/study"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 96
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "I", "SIM", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"

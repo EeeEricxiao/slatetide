@@ -1,0 +1,8 @@
+include *.md
+recursive-include native *.c *.h *.md
+recursive-include tests *.py *.json
+recursive-include experiments *.py
+recursive-include study *.md *.json *.csv *.svg
+recursive-include tools *.py *.mjs
+recursive-include web *.html *.mjs *.css
+global-exclude *.py[cod] *.pyd *.so *.o *.obj
