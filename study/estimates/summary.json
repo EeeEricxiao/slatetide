@@ -1,0 +1,59 @@
+{
+  "clicks": 3225,
+  "clicks_50ms": 2922,
+  "draws": 20000,
+  "pages_50ms": 240852,
+  "primary": [
+    {
+      "all": 1.38672054,
+      "block_se": 0.746322714,
+      "contrast": "neural@3-pooled@3",
+      "estimate": -0.76211083,
+      "high": 0.699098463,
+      "low": -2.225371037,
+      "men": -1.161312045,
+      "minutes": 30,
+      "naive_se": 0.574346821,
+      "population": "rows",
+      "women": -2.511740984
+    },
+    {
+      "all": 1.38672054,
+      "block_se": 0.755753822,
+      "contrast": "neural@3-pooled@3",
+      "estimate": -0.76211083,
+      "high": 0.704444466,
+      "low": -2.273031451,
+      "men": -1.161312045,
+      "minutes": 5,
+      "naive_se": 0.574346821,
+      "population": "rows",
+      "women": -2.511740984
+    },
+    {
+      "all": 1.38672054,
+      "block_se": 0.470178236,
+      "contrast": "neural@3-pooled@3",
+      "estimate": -0.76211083,
+      "high": 0.23348772,
+      "low": -1.615411868,
+      "men": -1.161312045,
+      "minutes": 120,
+      "naive_se": 0.574346821,
+      "population": "rows",
+      "women": -2.511740984
+    }
+  ],
+  "primary_sensitivity": {
+    "all": 1.194664408,
+    "break_even_rms": 0.708300452,
+    "coefficient": 1.075971119,
+    "contrast": "neural@3-pooled@3",
+    "estimate": -0.76211083,
+    "men": 0.851671179,
+    "women": 1.149162609
+  },
+  "rows": 740601,
+  "seed": 42701,
+  "unit": "clicks per 10000 displayed items"
+}

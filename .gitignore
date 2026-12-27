@@ -24,3 +24,5 @@ node_modules/
 Thumbs.db
 
 !study/weights/*.npz
+
+!study/results/*/*.npz
