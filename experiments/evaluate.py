@@ -159,12 +159,18 @@ def pair_geometry(a: Policy, b: Policy, freq):
     }
 
 
-def campaign(data: Path, locked: Path, out: Path, name: str) -> None:
-    selection = locked / "selection.json"
-    spec = json.loads(selection.read_bytes())
+def verify_weights(locked: Path, name: str) -> tuple[Path, str]:
+    """Link the data revision, fitted archive and exact selection record."""
+    selection = (locked / "selection.json").read_bytes()
+    spec = json.loads(selection)
     path = locked / "weights" / f"{name}.npz"
     if spec["source"] != SOURCE["revision"] or sha256(path) != spec["models"][name]["sha256"]:
-        raise ValueError("parameter lock mismatch")
+        raise ValueError(f"parameter lock mismatch for {name}")
+    return path, hashlib.sha256(selection).hexdigest()
+
+
+def campaign(data: Path, locked: Path, out: Path, name: str) -> None:
+    path, lock_digest = verify_weights(locked, name)
     model = Catalog.load(path)
     log = read(data, name, test=True)
     train = log.events.interval(0, TRAIN_END)
@@ -187,7 +193,7 @@ def campaign(data: Path, locked: Path, out: Path, name: str) -> None:
     groups = {w: Linked.create(events, n, w) for w in WINDOWS}
     report = {
         "campaign": name,
-        "selection_sha256": sha256(selection),
+        "selection_sha256": lock_digest,
         "items": n,
         "contexts": len(h),
         "rows": len(events),

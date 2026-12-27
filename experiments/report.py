@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .evaluate import LAW_NAMES, WINDOWS, key, sha256, write_json
+from .evaluate import LAW_NAMES, WINDOWS, key, verify_weights, write_json
 from .fetch import CAMPAIGNS, ROOT
 from .inference import (
     DRAW_COUNT,
@@ -74,7 +74,8 @@ def load(root: Path, lock: Path):
     for name in CAMPAIGNS:
         path = root / name
         d = json.loads((path / "diagnostics.json").read_bytes())
-        if d["campaign"] != name or d["selection_sha256"] != sha256(lock / "selection.json"):
+        _, lock_digest = verify_weights(lock, name)
+        if d["campaign"] != name or d["selection_sha256"] != lock_digest:
             raise ValueError(f"incorrect lock for {name}")
         if set(d["policies"]) != set(labels("rows")):
             raise ValueError("different policy grid")
