@@ -62,7 +62,21 @@ def crop(page, out, name):
     )
 
 
+def cover(page: Page, out: Path, language: str):
+    """Capture the complete controls and diagram at the initial draw."""
+    frame = page.locator(".workspace").bounding_box()
+    y = round(frame["y"] + frame["height"])
+    page.screenshot(
+        path=out / f"lab-{language}-cover.png",
+        clip=dict(x=0, y=0, width=page.viewport_size["width"], height=y + 22),
+        animations="disabled",
+    )
+
+
 def gallery(page: Page, out: Path):
+    size(page, 1360)
+    cover(page, out, "en")
+    size(page, 1440)
     crop(page, out, "lab")
     choose(page, "catalog", "all")
     crop(page, out, "all")
@@ -76,6 +90,8 @@ def gallery(page: Page, out: Path):
     visit(page, "lab")
     choose(page, "catalog", "toy")
     choose(page, "view-mode", "flow")
+    size(page, 1360)
+    cover(page, out, "zh")
     size(page, 1280)
     crop(page, out, "lab-zh")
     size(page, 390, 844)

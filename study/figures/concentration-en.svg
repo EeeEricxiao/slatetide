@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" role="img" aria-labelledby="title desc" viewBox="0 0 1040 488" width="1040" height="488">
+<title id="title">Matched joint moment, different tails</title>
+<desc id="desc">At all five budgets Gibbs has both a larger peak page ratio and a higher population effective sample fraction for individual slots.</desc>
+<style>text { font-family: Arial, "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums }</style>
+<rect width="1040" height="488" fill="#fff" rx="12"/>
+<text x="32" y="46" text-anchor="start" fill="#12223d" font-size="26" font-weight="700">Matched joint moment, different tails</text>
+<text x="32" y="78" text-anchor="start" fill="#495d7d" font-size="16" font-weight="400">Same neural scores and 5% uniform floor</text>
+<circle cx="665.00" cy="72" r="8" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<text x="682" y="78" text-anchor="start" fill="#254ce5" font-size="17" font-weight="700">Quadratic</text>
+<path d="M862.00 64l8 8 -8 8 -8 -8z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="879" y="78" text-anchor="start" fill="#b63b17" font-size="17" font-weight="700">Gibbs</text>
+<path d="M32.00 99.00L1008.00 99.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="32" y="132" text-anchor="start" fill="#12223d" font-size="16" font-weight="700">Budget</text>
+<text x="332" y="132" text-anchor="middle" fill="#12223d" font-size="17" font-weight="700">Maximum page ratio, log scale</text>
+<text x="806" y="132" text-anchor="middle" fill="#12223d" font-size="17" font-weight="700">Population ESS fraction by slot</text>
+<rect x="18" y="242" width="1004" height="46" fill="#edf2ff" rx="10"/>
+<path d="M132.00 150.00L132.00 384.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="132" y="406" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">1</text>
+<path d="M246.00 150.00L246.00 384.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="246" y="406" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">10</text>
+<path d="M360.00 150.00L360.00 384.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="360" y="406" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">100</text>
+<path d="M474.00 150.00L474.00 384.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="474" y="406" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">1000</text>
+<path d="M607.00 150.00L607.00 384.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="607" y="406" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">0%</text>
+<path d="M699.50 150.00L699.50 384.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="699.5" y="406" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">25%</text>
+<path d="M792.00 150.00L792.00 384.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="792" y="406" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">50%</text>
+<path d="M884.50 150.00L884.50 384.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="884.5" y="406" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">75%</text>
+<path d="M977.00 150.00L977.00 384.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="977" y="406" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">100%</text>
+<text x="32" y="171" text-anchor="start" fill="#12223d" font-size="18" font-weight="700">0.25</text>
+<path d="M213.54 165.00L275.80 165.00" stroke="#495d7d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="213.54" cy="165" r="8" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<text x="198.539" y="170" text-anchor="end" fill="#254ce5" font-size="15" font-weight="700">5.2</text>
+<path d="M275.80 157l8 8 -8 8 -8 -8z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="290.797" y="170" text-anchor="start" fill="#b63b17" font-size="15" font-weight="700">18.3</text>
+<path d="M949.41 156.00L951.25 174.00" stroke="#495d7d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="949.41" cy="156" r="8" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<text x="934.406" y="161" text-anchor="end" fill="#254ce5" font-size="15" font-weight="700">92.5%</text>
+<path d="M951.25 166l8 8 -8 8 -8 -8z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="966.251" y="179" text-anchor="start" fill="#b63b17" font-size="15" font-weight="700">93.0%</text>
+<text x="32" y="221" text-anchor="start" fill="#12223d" font-size="18" font-weight="700">1</text>
+<path d="M243.27 215.00L347.97 215.00" stroke="#495d7d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="243.27" cy="215" r="8" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<text x="228.27" y="220" text-anchor="end" fill="#254ce5" font-size="15" font-weight="700">9.5</text>
+<path d="M347.97 207l8 8 -8 8 -8 -8z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="362.966" y="220" text-anchor="start" fill="#b63b17" font-size="15" font-weight="700">78.4</text>
+<path d="M889.43 206.00L902.09 224.00" stroke="#495d7d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="889.43" cy="206" r="8" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<text x="874.428" y="211" text-anchor="end" fill="#254ce5" font-size="15" font-weight="700">76.3%</text>
+<path d="M902.09 216l8 8 -8 8 -8 -8z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="917.086" y="229" text-anchor="start" fill="#b63b17" font-size="15" font-weight="700">79.8%</text>
+<text x="32" y="271" text-anchor="start" fill="#12223d" font-size="18" font-weight="700">3</text>
+<path d="M274.42 265.00L405.65 265.00" stroke="#495d7d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="274.42" cy="265" r="8" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<text x="259.418" y="270" text-anchor="end" fill="#254ce5" font-size="15" font-weight="700">17.8</text>
+<path d="M405.65 257l8 8 -8 8 -8 -8z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="420.651" y="270" text-anchor="start" fill="#b63b17" font-size="15" font-weight="700">251.4</text>
+<path d="M810.76 265.00L840.44 265.00" stroke="#495d7d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="810.76" cy="265" r="8" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<text x="795.759" y="270" text-anchor="end" fill="#254ce5" font-size="15" font-weight="700">55.1%</text>
+<path d="M840.44 257l8 8 -8 8 -8 -8z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="855.441" y="270" text-anchor="start" fill="#b63b17" font-size="15" font-weight="700">63.1%</text>
+<text x="32" y="321" text-anchor="start" fill="#12223d" font-size="18" font-weight="700">9</text>
+<path d="M322.45 315.00L457.53 315.00" stroke="#495d7d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="322.45" cy="315" r="8" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<text x="307.447" y="320" text-anchor="end" fill="#254ce5" font-size="15" font-weight="700">46.8</text>
+<path d="M457.53 307l8 8 -8 8 -8 -8z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="472.529" y="320" text-anchor="start" fill="#b63b17" font-size="15" font-weight="700">717.0</text>
+<path d="M736.27 315.00L776.41 315.00" stroke="#495d7d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="736.27" cy="315" r="8" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<text x="721.27" y="320" text-anchor="end" fill="#254ce5" font-size="15" font-weight="700">34.9%</text>
+<path d="M776.41 307l8 8 -8 8 -8 -8z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="791.413" y="320" text-anchor="start" fill="#b63b17" font-size="15" font-weight="700">45.8%</text>
+<text x="32" y="371" text-anchor="start" fill="#12223d" font-size="18" font-weight="700">31</text>
+<path d="M384.50 365.00L507.66 365.00" stroke="#495d7d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="384.50" cy="365" r="8" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<text x="369.501" y="370" text-anchor="end" fill="#254ce5" font-size="15" font-weight="700">164.0</text>
+<path d="M507.66 357l8 8 -8 8 -8 -8z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="522.664" y="370" text-anchor="start" fill="#b63b17" font-size="15" font-weight="700">1973.8</text>
+<path d="M684.16 365.00L719.09 365.00" stroke="#495d7d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="684.16" cy="365" r="8" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<text x="669.163" y="370" text-anchor="end" fill="#254ce5" font-size="15" font-weight="700">20.9%</text>
+<path d="M719.09 357l8 8 -8 8 -8 -8z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="734.094" y="370" text-anchor="start" fill="#b63b17" font-size="15" font-weight="700">30.3%</text>
+<path d="M32.00 421.00L1008.00 421.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="32" y="448" text-anchor="start" fill="#495d7d" font-size="15" font-weight="400">Maximum over test contexts at left, mean over campaigns at right. Assumes uniform distinct logging.</text>
+<text x="32" y="471" text-anchor="start" fill="#495d7d" font-size="14" font-weight="400">Open Bandit Dataset  ·  ZOZO, Inc.  ·  CC BY 4.0</text>
+</svg>

@@ -1,13 +1,9 @@
 include *.md
 recursive-include native *.c *.h *.md *.cmake.in CMakeLists.txt
 recursive-include tests *.py
-recursive-include examples *.csv *.cpp CMakeLists.txt
+recursive-include examples *.csv *.cpp *.py *.md CMakeLists.txt
 recursive-include experiments *.py
-recursive-include study *.md *.json *.csv *.svg
+recursive-include study *.md *.json *.csv *.svg *.png *.npz
 recursive-include tools *.py *.mjs
 recursive-include web *.html *.mjs *.css
 global-exclude *.py[cod] *.pyd *.so *.o *.obj
-
-recursive-include study/weights *.npz
-
-recursive-include study/results *.npz

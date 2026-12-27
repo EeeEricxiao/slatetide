@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" role="img" aria-labelledby="title desc" viewBox="0 0 1040 466" width="1040" height="466">
+<title id="title">Neural scorer minus pooled model</title>
+<desc id="desc">The neural forecast is positive at every budget. Each replay estimate is negative and its time-block interval contains zero.</desc>
+<style>text { font-family: Arial, "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums }</style>
+<rect width="1040" height="466" fill="#fff" rx="12"/>
+<text x="32" y="46" text-anchor="start" fill="#12223d" font-size="26" font-weight="700">Neural scorer minus pooled model</text>
+<text x="32" y="78" text-anchor="start" fill="#495d7d" font-size="16" font-weight="400">Clicks per 10,000 displays</text>
+<path d="M340.00 73.00L380.00 73.00" stroke="#254ce5" stroke-width="3" stroke-linecap="round"/>
+<circle cx="360.00" cy="73" r="7" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<text x="396" y="78" text-anchor="start" fill="#495d7d" font-size="16" font-weight="400">Slot DR and 95% block interval</text>
+<path d="M718.00 64l9 9 -9 9 -9 -9z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="737" y="78" text-anchor="start" fill="#495d7d" font-size="16" font-weight="400">Direct neural forecast</text>
+<path d="M32.00 99.00L1008.00 99.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<rect x="18" y="236" width="1004" height="46" fill="#edf2ff" rx="10"/>
+<path d="M175.00 139.00L175.00 382.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="175" y="126" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">−4</text>
+<path d="M251.00 139.00L251.00 382.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="251" y="126" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">−2</text>
+<path d="M327.00 139.00L327.00 382.00" stroke="#12223d" stroke-width="1.4" stroke-linecap="round"/>
+<text x="327" y="126" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">0</text>
+<path d="M403.00 139.00L403.00 382.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="403" y="126" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">2</text>
+<path d="M479.00 139.00L479.00 382.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="479" y="126" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">4</text>
+<path d="M555.00 139.00L555.00 382.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="555" y="126" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">6</text>
+<path d="M631.00 139.00L631.00 382.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="631" y="126" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">8</text>
+<text x="32" y="126" text-anchor="start" fill="#495d7d" font-size="16" font-weight="400">Budget</text>
+<text x="808" y="126" text-anchor="middle" fill="#495d7d" font-size="15" font-weight="400">Replay and interval</text>
+<text x="1008" y="126" text-anchor="end" fill="#495d7d" font-size="15" font-weight="400">Forecast</text>
+<text x="32" y="165" text-anchor="start" fill="#12223d" font-size="18" font-weight="700">0.25</text>
+<path d="M302.42 159.00L333.77 159.00" stroke="#254ce5" stroke-width="3" stroke-linecap="round"/>
+<path d="M302.42 154.00L302.42 164.00" stroke="#254ce5" stroke-width="2" stroke-linecap="round"/>
+<path d="M333.77 154.00L333.77 164.00" stroke="#254ce5" stroke-width="2" stroke-linecap="round"/>
+<circle cx="318.27" cy="159" r="7" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<path d="M367.75 150l9 9 -9 9 -9 -9z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="754" y="165" text-anchor="end" fill="#254ce5" font-size="17" font-weight="700">−0.23</text>
+<text x="766" y="165" text-anchor="start" fill="#12223d" font-size="16" font-weight="400">[−0.65, +0.18]</text>
+<text x="1008" y="165" text-anchor="end" fill="#b63b17" font-size="17" font-weight="700">+1.07</text>
+<text x="32" y="215" text-anchor="start" fill="#12223d" font-size="18" font-weight="700">1</text>
+<path d="M279.28 209.00L344.31 209.00" stroke="#254ce5" stroke-width="3" stroke-linecap="round"/>
+<path d="M279.28 204.00L279.28 214.00" stroke="#254ce5" stroke-width="2" stroke-linecap="round"/>
+<path d="M344.31 204.00L344.31 214.00" stroke="#254ce5" stroke-width="2" stroke-linecap="round"/>
+<circle cx="312.24" cy="209" r="7" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<path d="M410.94 200l9 9 -9 9 -9 -9z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="754" y="215" text-anchor="end" fill="#254ce5" font-size="17" font-weight="700">−0.39</text>
+<text x="766" y="215" text-anchor="start" fill="#12223d" font-size="16" font-weight="400">[−1.26, +0.46]</text>
+<text x="1008" y="215" text-anchor="end" fill="#b63b17" font-size="17" font-weight="700">+2.21</text>
+<text x="32" y="265" text-anchor="start" fill="#12223d" font-size="18" font-weight="700">3</text>
+<path d="M242.44 259.00L353.57 259.00" stroke="#254ce5" stroke-width="3" stroke-linecap="round"/>
+<path d="M242.44 254.00L242.44 264.00" stroke="#254ce5" stroke-width="2" stroke-linecap="round"/>
+<path d="M353.57 254.00L353.57 264.00" stroke="#254ce5" stroke-width="2" stroke-linecap="round"/>
+<circle cx="298.04" cy="259" r="7" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<path d="M473.54 250l9 9 -9 9 -9 -9z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="754" y="265" text-anchor="end" fill="#254ce5" font-size="17" font-weight="700">−0.76</text>
+<text x="766" y="265" text-anchor="start" fill="#12223d" font-size="16" font-weight="400">[−2.23, +0.70]</text>
+<text x="1008" y="265" text-anchor="end" fill="#b63b17" font-size="17" font-weight="700">+3.86</text>
+<text x="32" y="315" text-anchor="start" fill="#12223d" font-size="18" font-weight="700">9</text>
+<path d="M199.01 309.00L373.20 309.00" stroke="#254ce5" stroke-width="3" stroke-linecap="round"/>
+<path d="M199.01 304.00L199.01 314.00" stroke="#254ce5" stroke-width="2" stroke-linecap="round"/>
+<path d="M373.20 304.00L373.20 314.00" stroke="#254ce5" stroke-width="2" stroke-linecap="round"/>
+<circle cx="286.57" cy="309" r="7" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<path d="M553.39 300l9 9 -9 9 -9 -9z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="754" y="315" text-anchor="end" fill="#254ce5" font-size="17" font-weight="700">−1.06</text>
+<text x="766" y="315" text-anchor="start" fill="#12223d" font-size="16" font-weight="400">[−3.37, +1.22]</text>
+<text x="1008" y="315" text-anchor="end" fill="#b63b17" font-size="17" font-weight="700">+5.96</text>
+<text x="32" y="365" text-anchor="start" fill="#12223d" font-size="18" font-weight="700">31</text>
+<path d="M158.16 359.00L426.93 359.00" stroke="#254ce5" stroke-width="3" stroke-linecap="round"/>
+<path d="M158.16 354.00L158.16 364.00" stroke="#254ce5" stroke-width="2" stroke-linecap="round"/>
+<path d="M426.93 354.00L426.93 364.00" stroke="#254ce5" stroke-width="2" stroke-linecap="round"/>
+<circle cx="291.94" cy="359" r="7" fill="#254ce5" stroke="#fff" stroke-width="1.5"/>
+<path d="M636.50 350l9 9 -9 9 -9 -9z" fill="#b63b17" stroke="#fff" stroke-width="1.5"/>
+<text x="754" y="365" text-anchor="end" fill="#254ce5" font-size="17" font-weight="700">−0.92</text>
+<text x="766" y="365" text-anchor="start" fill="#12223d" font-size="16" font-weight="400">[−4.44, +2.63]</text>
+<text x="1008" y="365" text-anchor="end" fill="#b63b17" font-size="17" font-weight="700">+8.14</text>
+<path d="M32.00 398.00L1008.00 398.00" stroke="#dce4f0" stroke-width="1" stroke-linecap="round"/>
+<text x="32" y="425" text-anchor="start" fill="#495d7d" font-size="16" font-weight="400">Primary budget 3  ·  Equal campaign weights  ·  20,000 paired draws of 30-minute blocks</text>
+<text x="32" y="449" text-anchor="start" fill="#495d7d" font-size="14" font-weight="400">Open Bandit Dataset  ·  ZOZO, Inc.  ·  CC BY 4.0</text>
+</svg>
