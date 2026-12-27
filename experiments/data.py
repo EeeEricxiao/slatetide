@@ -59,8 +59,10 @@ class Events:
         size = int(np.prod(shape))
         return np.stack(
             [
-                np.bincount(key, minlength=size).reshape(shape),
-                np.bincount(key[self.y == 1], minlength=size).reshape(shape),
+                np.bincount(key, minlength=size).reshape(shape).astype(np.int64, copy=False),
+                np.bincount(key[self.y == 1], minlength=size)
+                .reshape(shape)
+                .astype(np.int64, copy=False),
             ]
         )
 

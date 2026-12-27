@@ -55,7 +55,7 @@ def magnitude(v: np.ndarray, estimates: np.ndarray):
 
 def iid_se(panel: Panel, v: np.ndarray) -> float:
     """Naive standard error for independent observational units."""
-    n = panel.counts.sum()
+    n = int(panel.counts.sum(dtype=np.int64))
     total = magnitude(v, panel.stats[:, DR].sum(axis=1))
     sse = v @ panel.gram @ v - total**2 / n
     return float(np.sqrt(max(0.0, sse) / (n * (n - 1))))

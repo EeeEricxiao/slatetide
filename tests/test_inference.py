@@ -10,7 +10,7 @@ from slatetide.ope import Replay
 
 def sample(seed):
     rng = np.random.default_rng(seed)
-    bins = np.repeat(np.arange(BINS), rng.integers(1, 9, BINS))
+    bins = np.repeat(np.arange(BINS, dtype=np.int64), rng.integers(1, 9, BINS))
     y = rng.binomial(1, 0.4, len(bins))
     builder = Builder(TEST_START + BIN_US * bins, y)
     columns = []
@@ -62,3 +62,19 @@ def test_paired_block_reweighting_matches_literal_resampling(duration):
 def test_inexact_block_rejected(duration):
     with pytest.raises(ValueError):
         block_draws(duration, reps=2)
+
+
+def test_large_count_variance_avoids_int32_product():
+    p, scores, _ = sample(922)
+    factor = 121
+    expanded = type(p)(
+        p.names,
+        p.counts.astype(np.int32) * factor,
+        p.rewards * factor,
+        p.stats * factor,
+        p.gram * factor,
+    )
+    rows = np.repeat(scores[:, 0] - scores[:, 1], factor)
+    expected = np.std(rows, ddof=1) / np.sqrt(len(rows))
+    with np.errstate(over="raise"):
+        assert_allclose(iid_se(expanded, np.array([1.0, -1.0])), expected)

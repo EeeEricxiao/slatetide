@@ -71,7 +71,7 @@ class Builder:
         scores = np.stack(self.contributions)
         return Panel(
             tuple(self.names),
-            self._sum(),
+            self._sum().astype(np.int64, copy=False),
             self._sum(self.observed),
             np.stack(self.stats),
             scores @ scores.T,

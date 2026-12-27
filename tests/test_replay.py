@@ -67,7 +67,7 @@ def test_panel_aggregates_match_independent_means(tmp_path):
     p = solve(h, 3)
     y = g.integers(0, 2, size=s.shape)
     slot, joint = outcomes(p, s, y, h)
-    us = TEST_START + np.arange(len(s)) * 120_000_000
+    us = TEST_START + np.arange(len(s), dtype=np.int64) * 120_000_000
     build = Builder(us, y.mean(axis=1))
     build.add("m", slot, width=3)
     build.add("q", joint)
