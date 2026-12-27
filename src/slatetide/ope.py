@@ -21,6 +21,16 @@ def _values(a: ArrayLike, name: str, shape: tuple[int, ...]) -> Float:
     return v
 
 
+def _mean(v: Float) -> float:
+    """Avoid overflowing the reduction when every contribution is finite."""
+    scale = float(np.max(np.abs(v)))
+    if not np.isfinite(scale):
+        raise ArithmeticError("non-finite replay contributions")
+    if scale > np.finfo(np.float64).max / len(v):
+        return float((v / scale).mean()) * scale
+    return float(v.mean())
+
+
 def _catalog(marginals, predictions, context):
     m = _real(marginals, "marginals")
     if m.ndim != 3 or m.shape[1] != 3 or m.shape[2] < 3 or not m.shape[0]:
@@ -61,16 +71,24 @@ class Replay:
     def summary(self) -> dict[str, float | None]:
         """Report means, with undefined self-normalization when all weights are zero."""
         v = self.ratio
-        mass = float(v.sum())
+        peak = float(v.max())
+        # Both normalized estimators are invariant to a common scale. Directly
+        # squaring the ratios can underflow even with full empirical support.
+        scaled = v / peak if peak else v
+        mass = float(scaled.sum())
+        with np.errstate(over="raise", invalid="raise"):
+            ips = _mean(self.ips)
+            dr = _mean(self.dr)
+            snips = float((scaled / mass) @ self.reward) if mass else None
         return {
-            "logged": float(self.reward.mean()),
-            "dm": float(self.direct.mean()),
-            "ips": float(self.ips.mean()),
-            "snips": float(self.ips.sum() / mass) if mass else None,
-            "dr": float(self.dr.mean()),
-            "weight_mean": float(v.mean()),
-            "peak": float(v.max()),
-            "ess_fraction": mass**2 / (len(v) * float(v @ v)) if mass else 0.0,
+            "logged": _mean(self.reward),
+            "dm": _mean(self.direct),
+            "ips": ips,
+            "snips": snips,
+            "dr": dr,
+            "weight_mean": _mean(v),
+            "peak": peak,
+            "ess_fraction": mass**2 / (len(v) * float(scaled @ scaled)) if mass else 0.0,
         }
 
 

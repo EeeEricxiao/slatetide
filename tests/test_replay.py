@@ -109,3 +109,24 @@ def test_missing_support_and_invalid_inputs():
             slot_replay(invalid, m, **fields)
     with pytest.raises(ValueError, match="distinct"):
         joint_replay(m, m, context=[0], actions=[[1, 2, 1]], ratio=[1], reward=[[0, 0, 1]])
+
+
+@pytest.mark.parametrize("scale", [1e-300, 1e-180, 1.0, 1e180, 1.5e308])
+def test_normalized_estimates_are_invariant_to_extreme_weight_scales(scale):
+    m = solve(np.eye(3)[None], 0.0).marginals
+    log = joint_replay(
+        m,
+        np.zeros_like(m),
+        context=[0, 0, 0],
+        actions=[[0, 1, 2], [1, 2, 0], [2, 1, 0]],
+        reward=[[1] * 3, [1] * 3, [0] * 3],
+        ratio=[scale, scale * 0.5, scale * 0.5],
+    )
+    with np.errstate(over="raise", invalid="raise", divide="raise"):
+        stats = log.summary()
+    assert_allclose(stats["snips"], 0.75)
+    assert_allclose(stats["ess_fraction"], 8 / 9)
+    assert_allclose(stats["weight_mean"] / scale, 2 / 3)
+    assert_allclose(stats["dr"] / scale, 0.5)
+    assert_allclose(stats["ips"] / scale, 0.5)
+    assert stats["peak"] == scale
