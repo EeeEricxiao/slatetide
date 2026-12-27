@@ -9,12 +9,13 @@ import csv
 import hashlib
 import io
 import re
+import stat
 import subprocess
 import tarfile
 import tomllib
 import zipfile
 from email.parser import BytesParser
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 PROJECT = tomllib.loads(Path("pyproject.toml").read_text("utf-8"))["project"]
 VERSION = PROJECT["version"]
@@ -102,10 +103,36 @@ def source(path, expected, dest):
     print(f"{path.name}: {len(expected)} tracked source and study files matched")
 
 
-def records(package):
+def payload_files(package):
+    """Accept auditwheel's optional directory entries, never unlisted payloads."""
+    names = package.namelist()
+    if len(names) != len(set(names)):
+        raise ValueError("duplicate wheel entry")
+    members = [item.filename for item in package.infolist() if not item.is_dir()]
+    ancestors = {
+        str(parent) + "/"
+        for name in members
+        for parent in PurePosixPath(name).parents
+        if parent.parts
+    }
+    for item in package.infolist():
+        kind = stat.S_IFMT(item.external_attr >> 16)
+        if item.is_dir():
+            if (
+                item.filename not in ancestors
+                or item.file_size
+                or kind not in (0, stat.S_IFDIR)
+            ):
+                raise ValueError(f"unexpected directory entry: {item.filename}")
+        elif kind not in (0, stat.S_IFREG):
+            raise ValueError(f"unexpected wheel file type: {item.filename}")
+    return members
+
+
+def records(package, members):
     name = INFO + "RECORD"
     entries = list(csv.reader(io.StringIO(package.read(name).decode())))
-    if sorted(x[0] for x in entries) != sorted(package.namelist()):
+    if sorted(x[0] for x in entries) != sorted(members):
         raise ValueError("RECORD does not cover the wheel")
     for filename, digest, size in entries:
         content = package.read(filename)
@@ -128,12 +155,12 @@ def wheel(path, expected):
         INFO + n for n in ("entry_points.txt", "METADATA", "WHEEL", "top_level.txt", "RECORD")
     }
     with zipfile.ZipFile(path) as package:
-        members = package.namelist()
+        members = payload_files(package)
         if sorted(set(files) | extras | {native}) != sorted(members):
             raise ValueError(
                 f"unexpected wheel contents: {set(members) ^ (set(files) | extras | {native})}"
             )
-        records(package)
+        records(package, members)
         metadata(package.read(INFO + "METADATA"))
         fields = BytesParser().parsebytes(package.read(INFO + "WHEEL"))
         if fields["Root-Is-Purelib"] != "false" or set(fields.get_all("Tag", [])) != {
