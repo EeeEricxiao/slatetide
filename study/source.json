@@ -1,0 +1,21 @@
+{
+  "dataset": "zozonext/open-bandit",
+  "revision": "90a1283aecd19026caf15a0840af1176a41f6a76",
+  "files": {
+    "all": {
+      "path": "random/all/all.csv",
+      "bytes": 695501426,
+      "sha256": "f24fdf91e38de41dcd15f2482279358766556be04155b35882e327b465d104b7"
+    },
+    "men": {
+      "path": "random/men/men.csv",
+      "bytes": 151946449,
+      "sha256": "c4b6f65e62bf2c683914703ab6b875cc3e1b4ef0403a5779f548f5578cc34d6d"
+    },
+    "women": {
+      "path": "random/women/women.csv",
+      "bytes": 331703218,
+      "sha256": "d1a4eafa28376a752a9ce4b20bc90003e6a2cda2879b6b24467e42a295620383"
+    }
+  }
+}
