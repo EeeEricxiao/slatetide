@@ -1,0 +1,40 @@
+{
+  "additive": {
+    "absolute_gap": 0.0,
+    "bound": 0.0,
+    "click_max": 0.207256888,
+    "click_min": 0.172279745,
+    "contrast_residual_norm": 1.688583445,
+    "joint": 0.001650462,
+    "mean_reward_residual_norm": 0.0,
+    "slot": 0.001650462
+  },
+  "aligned": {
+    "absolute_gap": 0.003300925,
+    "bound": 0.003300925,
+    "click_max": 0.216208985,
+    "click_min": 0.16993654,
+    "contrast_residual_norm": 1.688583445,
+    "joint": -0.001650462,
+    "mean_reward_residual_norm": 0.001954849,
+    "slot": 0.001650462
+  },
+  "cluster_size": 16,
+  "clusters": 768,
+  "competition": {
+    "absolute_gap": 0.001798767,
+    "bound": 0.080346074,
+    "click_max": 0.207256888,
+    "click_min": 0.046951708,
+    "contrast_residual_norm": 1.688583445,
+    "joint": 0.003068272,
+    "mean_reward_residual_norm": 0.047581939,
+    "slot": 0.001269505
+  },
+  "contexts": 6,
+  "items": 9,
+  "seed": 13097,
+  "shared_probability": 0.2,
+  "slates": 504,
+  "trials": 2000
+}
