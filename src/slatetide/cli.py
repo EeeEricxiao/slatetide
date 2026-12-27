@@ -13,12 +13,14 @@ from pathlib import Path
 import numpy as np
 
 from . import __version__, solve
+from .policy import Float
 
 SCORES = ("score1", "score2", "score3")
 PROBS = ("prob1", "prob2", "prob3", "appearance")
+Catalog = dict[str, dict[str, str]]
 
 
-def catalog(path: str):
+def catalog(path: str) -> Catalog:
     """Read one catalog. Preserve input order, except for complete 0-based ranges."""
     result = {}
     with ExitStack() as files:
@@ -28,9 +30,10 @@ def catalog(path: str):
             else files.enter_context(Path(path).open(encoding="utf-8-sig", newline=""))
         )
         reader = csv.DictReader(f, strict=True)
-        names = reader.fieldnames or []
+        names = list(reader.fieldnames or ())
         if names:
             names[0] = names[0].removeprefix("\ufeff")
+            reader.fieldnames = names
         if len(set(names)) != len(names) or not {"item", *SCORES} <= set(names):
             raise ValueError("expected unique headers including item,score1,score2,score3")
         for row in reader:
@@ -50,7 +53,7 @@ def catalog(path: str):
     return result
 
 
-def columns(data, labels, fields):
+def columns(data: Catalog, labels: Sequence[str], fields: Sequence[str]) -> Float:
     try:
         a = np.array([[float(data[i][k]) for i in labels] for k in fields])
     except (KeyError, ValueError) as e:
@@ -60,7 +63,7 @@ def columns(data, labels, fields):
     return a
 
 
-def setting(data, key, override, default):
+def setting(data: Catalog, key: str, override: float | None, default: float) -> float:
     if override is not None:
         return override
     if key not in next(iter(data.values())):
@@ -71,7 +74,7 @@ def setting(data, key, override, default):
     return values.pop()
 
 
-def decide(args):
+def decide(args: argparse.Namespace) -> dict[str, object]:
     if args.compare == args.csv == "-":
         raise ValueError("only one catalog can use standard input")
     if args.draws < 0 or args.seed < 0:
@@ -84,7 +87,7 @@ def decide(args):
     p = solve(scores, b, floor=f)
     m = p.marginals
     chance = m.sum(axis=0)
-    result = dict(
+    result: dict[str, object] = dict(
         version=__version__,
         budget=b,
         floor=f,

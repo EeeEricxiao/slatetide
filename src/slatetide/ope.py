@@ -11,7 +11,7 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import ArrayLike
 
-from .policy import Float, _indices, _real
+from .policy import Float, Int, _indices, _real
 
 
 def _values(a: ArrayLike, name: str, shape: tuple[int, ...]) -> Float:
@@ -31,7 +31,9 @@ def _mean(v: Float) -> float:
     return float(v.mean())
 
 
-def _catalog(marginals, predictions, context):
+def _catalog(
+    marginals: ArrayLike, predictions: ArrayLike, context: ArrayLike
+) -> tuple[Float, Float, Int]:
     m = _real(marginals, "marginals")
     if m.ndim != 3 or m.shape[1] != 3 or m.shape[2] < 3 or not m.shape[0]:
         raise ValueError("expected marginals with shape (contexts, 3, items)")

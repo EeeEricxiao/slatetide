@@ -62,7 +62,9 @@ class Allocation:
         if t == 1:
             return self.high.divergence
         d = (1 - t) * self.low.divergence + t * self.high.divergence
-        return np.maximum(d - t * (1 - t) * self.low.squared_distance(self.high), 0.0)
+        return np.asarray(
+            np.maximum(d - t * (1 - t) * self.low.squared_distance(self.high), 0.0)
+        )
 
     def sample(
         self,
@@ -90,7 +92,7 @@ class _Point:
     value: float
 
 
-def _weights(shape, supplied):
+def _weights(shape: tuple[int, ...], supplied: ArrayLike | None) -> Float:
     if supplied is None:
         return np.full(shape, 1.0 / math.prod(shape))
     a = _real(supplied, "context_weights")
@@ -99,7 +101,7 @@ def _weights(shape, supplied):
             "context_weights must match the batch, be nonnegative and have positive mass"
         )
     w = a / a.max()
-    return w / w.sum()
+    return np.asarray(w / w.sum(), dtype=np.float64)
 
 
 def allocate(
@@ -150,11 +152,11 @@ def allocate(
     cost /= scale
     direction = c - c.max(axis=-1, keepdims=True)
 
-    def average(marginals, values):
+    def average(marginals: Float, values: Float) -> float:
         per_context = (marginals * values).sum(axis=-1).mean(axis=-1)
         return float(np.sum(w * per_context))
 
-    def point(policy):
+    def point(policy: Policy) -> _Point:
         return _Point(
             policy, min(1.0, average(policy.marginals, c)), average(policy.marginals, cost)
         )
@@ -169,7 +171,9 @@ def allocate(
     # A huge, constant slot offset can otherwise overflow a mean.
     magnitude = float(np.max(np.abs(x))) or 1.0
 
-    def finish(left, right, t, price, gap, steps):
+    def finish(
+        left: _Point, right: _Point, t: float, price: float | None, gap: float, steps: int
+    ) -> Allocation:
         m = (1 - t) * left.policy.marginals + t * right.policy.marginals
         value = average(m, x / magnitude) * magnitude
         received = min(1.0, average(m, c))

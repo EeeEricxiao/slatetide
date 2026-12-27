@@ -63,7 +63,7 @@ class Policy:
 
     @property
     def items(self) -> int:
-        return self.scores.shape[-1]
+        return int(self.scores.shape[-1])
 
     @property
     def slates(self) -> int:
@@ -71,16 +71,16 @@ class Policy:
         return n * (n - 1) * (n - 2)
 
     @property
-    def mode(self):
+    def mode(self) -> NDArray[np.str_] | np.str_:
         """Uniform, interior or concentrated on the maxima plus the floor."""
         return _MODES[self._stats[..., 0].astype(np.int32)]
 
     @property
-    def passes(self):
+    def passes(self) -> Int:
         return self._stats[..., 1].astype(np.int32)
 
     @property
-    def active(self):
+    def active(self) -> NDArray[np.int64]:
         return self._stats[..., 2].astype(np.int64)
 
     @property
@@ -94,19 +94,20 @@ class Policy:
         return self._stats[..., 4]
 
     @property
-    def ess_fraction(self) -> Float:
+    def ess_fraction(self) -> Float | np.float64:
         """Reciprocal population second moment under uniform logging."""
         return 1.0 / (1.0 + self.divergence)
 
     @property
-    def objective(self) -> Float:
+    def objective(self) -> Float | np.float64:
         """Expected *sum* of the supplied scores under this policy."""
-        return np.sum(self.scores * self.marginals, axis=(-2, -1))
+        value: Float | np.float64 = np.sum(self.scores * self.marginals, axis=(-2, -1))
+        return value
 
     def _run(self, op: int, query: bytes) -> bytes:
         return _core.run(op, self.items, self.budget, self.floor, self.scores.tobytes(), query)
 
-    def _extra(self, a: np.ndarray, name: str) -> tuple[int, ...]:
+    def _extra(self, a: Int | Float, name: str) -> tuple[int, ...]:
         if (
             a.ndim <= len(self.shape)
             or a.shape[: len(self.shape)] != self.shape
@@ -211,7 +212,7 @@ class Policy:
         residual = joint[..., None] - self.items * np.sum(diff**2, axis=-1)
         if np.any(residual < -1e-10 * np.maximum(1.0, joint[..., None])):
             raise ArithmeticError("marginal contrast exceeds joint contrast")
-        return np.sqrt(np.maximum(residual, 0.0))
+        return np.asarray(np.sqrt(np.maximum(residual, 0.0)))
 
     def pullback(self, cotangent: ArrayLike) -> Float:
         """Differentiate an inner product with the item marginals.
