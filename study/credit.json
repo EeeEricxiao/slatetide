@@ -1,0 +1,48 @@
+{
+  "additional_solves": {
+    "0": 5077,
+    "1": 803,
+    "2": 960,
+    "3": 1415,
+    "4": 1471,
+    "5": 698,
+    "6": 197,
+    "7": 279,
+    "8": 796,
+    "9": 2636,
+    "10": 2346,
+    "11": 5646,
+    "12": 6881,
+    "13": 764,
+    "14": 29,
+    "15": 2
+  },
+  "cases": 30000,
+  "limits": {
+    "credit_shortfall": 2e-12,
+    "dual_replay": 1e-09,
+    "floor_shortfall": 1e-14,
+    "normalization": 1e-11,
+    "relative_budget_excess": 1e-10,
+    "relative_chi2": 1e-10,
+    "reported_credit": 1e-11,
+    "reported_score": 1e-11
+  },
+  "max_errors": {
+    "credit_shortfall": 5.551115123125783e-16,
+    "dual_replay": 2.77279539195263e-13,
+    "floor_shortfall": 6.938893903907228e-18,
+    "normalization": 3.4416913763379853e-15,
+    "relative_budget_excess": 2.55351295663786e-15,
+    "relative_chi2": 2.5535131396915595e-15,
+    "reported_credit": 6.661338147750939e-16,
+    "reported_score": 1.1102230246251565e-15
+  },
+  "ratios_checked": 38428524,
+  "seed": 431,
+  "solutions": {
+    "maximum": 4004,
+    "priced": 23089,
+    "unconstrained": 2907
+  }
+}
